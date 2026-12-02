@@ -6,6 +6,7 @@ import { generatePuzzle } from '../src/shared/game/generator';
 import { cwCost } from '../src/shared/game/grid';
 import { computeScore, scoreBand } from '../src/shared/game/scoring';
 import { nextHint } from '../src/shared/game/hint';
+import { createLocalHint, createLocalInit } from '../src/client/localApi';
 import type { PushRecord } from '../src/shared/types';
 import { applyTaps, runChain } from '../src/shared/game/simulate';
 
@@ -114,5 +115,28 @@ describe('hints', () => {
   it('gives no hint once the optimal taps are applied', () => {
     const { puzzle, solution } = generatePuzzle('2026-12-04');
     expect(nextHint(puzzle, solution, optimalTaps('2026-12-04').taps)).toBeNull();
+  });
+});
+
+
+describe('local hint simulation', () => {
+  it('serves the same one-cell hint contract without a Reddit backend', () => {
+    const init = createLocalInit();
+    const response = createLocalHint(init.puzzle.date, 0, []);
+    expect(response.type).toBe('hint');
+    expect(response.ok).toBe(true);
+    expect(response.hint).not.toBeNull();
+    expect(response.hint?.tapsSoFar).toBe(0);
+    expect(response.hintsUsed).toBe(1);
+    expect(response.play).toBeNull();
+  });
+
+  it('enforces the three-hint limit without persisting local progress', () => {
+    const init = createLocalInit();
+    const response = createLocalHint(init.puzzle.date, MAX_HINTS, []);
+    expect(response.ok).toBe(false);
+    expect(response.hint).toBeNull();
+    expect(response.hintsUsed).toBe(MAX_HINTS);
+    expect(response.play).toBeNull();
   });
 });

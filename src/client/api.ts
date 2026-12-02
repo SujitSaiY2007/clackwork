@@ -9,7 +9,7 @@ import type {
   SyncResponse,
 } from '../shared/types';
 import { isLocalSimulation } from "./localMode";
-import { createLocalInit, createLocalStats } from "./localApi";
+import { createLocalHint, createLocalInit, createLocalStats } from "./localApi";
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -36,7 +36,9 @@ export const api = {
   init: () => isLocalSimulation ? Promise.resolve(createLocalInit()) : call<InitResponse>('GET', '/api/init'),
   sync: (date: string, taps: number[]) => call<SyncResponse>('POST', '/api/sync', { date, taps }),
   push: (date: string, pushIndex: number, taps: number[]) => call<PushResponse>('POST', '/api/push', { date, pushIndex, taps }),
-  hint: (date: string, hintIndex: number, taps: number[]) => call<HintResponse>('POST', '/api/hint', { date, hintIndex, taps }),
+  hint: (date: string, hintIndex: number, taps: number[]) => isLocalSimulation
+    ? Promise.resolve(createLocalHint(date, hintIndex, taps))
+    : call<HintResponse>('POST', '/api/hint', { date, hintIndex, taps }),
   stats: (date: string) => isLocalSimulation ? Promise.resolve(createLocalStats(date)) : call<GlobalStats>('GET', `/api/stats?date=${encodeURIComponent(date)}`),
   share: (date: string) => call<ShareCommentResponse>('POST', '/api/share', { date }),
   flair: (optIn: boolean) => call<FlairResponse>('POST', '/api/flair', { optIn }),

@@ -1,4 +1,4 @@
-// src/shared/game/hint.ts — pure, deterministic. Only the server calls it with the real solution.
+// src/shared/game/hint.ts — pure, deterministic. Production calls it server-side; local simulation reuses it in its opt-in mock.
 import type { CellIndex, Dir, PublicPuzzle, Puzzle, PuzzleSolution } from '../types';
 import { applyTaps } from './simulate';
 

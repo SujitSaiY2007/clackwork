@@ -47,4 +47,4 @@ npm run build:local
 
 The local bundle is written to `dist-local/`. The normal `npm run build`, `npm run deploy`, and Devvit production configuration remain unchanged.
 
-The local mode does not test Reddit authentication, Redis persistence, subreddit posting, scheduler execution, flair changes, or Reddit comment permissions. Those require a restored Reddit account and a real Devvit playtest.
+The local mode supports the three-hint interaction and local win/loss scoring. Because it emulates logged-out play, hint usage is not persisted after a browser reload. It does not test Reddit authentication, Redis persistence, subreddit posting, scheduler execution, flair changes, or Reddit comment permissions. Those require a restored Reddit account and a real Devvit playtest.
