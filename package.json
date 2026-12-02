@@ -1,0 +1,35 @@
+{
+  "name": "clackwork",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "devvit playtest",
+    "build": "vite build",
+    "deploy": "npm run type-check && npm run test && devvit upload",
+    "launch": "npm run deploy && devvit publish",
+    "login": "devvit login",
+    "type-check": "tsc -p src/client/tsconfig.json && tsc -p src/server/tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@devvit/web": "0.15.6",
+    "express": "5.1.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@devvit/start": "0.15.6",
+    "@tailwindcss/vite": "4.1.18",
+    "@types/express": "5.0.3",
+    "@types/node": "22.18.0",
+    "@types/react": "18.3.24",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "5.1.2",
+    "devvit": "0.15.6",
+    "tailwindcss": "4.1.18",
+    "typescript": "5.9.3",
+    "vite": "7.3.5",
+    "vitest": "3.2.4"
+  }
+}
