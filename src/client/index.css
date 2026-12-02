@@ -108,14 +108,14 @@ body,
   color: var(--color-brass);
 }
 .sound-toggle {
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--color-line);
+  border: 0;
   border-radius: 50%;
-  background: var(--color-surface);
+  background: radial-gradient(circle, var(--color-surface) 0 17px, var(--color-line) 17px 18px, transparent 18px);
   color: var(--color-text);
   cursor: pointer;
 }
@@ -623,13 +623,13 @@ body,
 }
 .sheet-close {
   position: absolute;
-  top: 9px;
-  right: 14px;
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(27,31,36,.2);
+  top: 5px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border: 0;
   border-radius: 50%;
-  background: transparent;
+  background: radial-gradient(circle, transparent 0 17px, rgba(27,31,36,.2) 17px 18px, transparent 18px);
   color: var(--color-ink);
   font-size: 24px;
   cursor: pointer;
