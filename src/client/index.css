@@ -203,9 +203,9 @@ button { font: inherit; }
 .lagoon-board-grid span {
   border-right: 1px solid rgba(234,242,240,.035);
   border-bottom: 1px solid rgba(234,242,240,.035);
-  background-image: radial-gradient(rgba(234,242,240,.07) .8px,transparent 1px);
+  background-image: radial-gradient(circle at 0 0,rgba(234,242,240,.07) .9px,transparent 1.1px);
   background-position: 0 0;
-  background-size: 12px 12px;
+  background-size: 100% 100%;
 }
 
 /* Dominoes: dimensions and transforms remain in the component. */
