@@ -23,9 +23,12 @@ export function buildScorecard(
   const header = `**${GAME_NAME} #${puzzle.number}** · ${puzzle.difficultyLabel} · ${total} dominoes`;
   const bars = play.pushes.map((p) => pushBar(p.fallenCount, total, p.outcome === 'win'));
   const taps = play.taps.length;
+  const hints = play.hints?.length ?? 0;
+  const hintsText = hints === 0 ? '' : ` · 💡 ${hints} hint${hints > 1 ? 's' : ''}`;
+  const best = play.pushes.reduce((m, push) => Math.max(m, push.fallenCount), 0);
   const summary = won
-    ? `⛳ ${parLabel(taps, puzzle.par)} (${taps} taps, par ${puzzle.par}) · Push ${play.pushes.length}/${MAX_PUSHES} · ${play.score} pts`
-    : `🪨 Chain unfinished · ${taps} taps · 0 pts`;
+    ? `⛳ ${parLabel(taps, puzzle.par)} (${taps} taps, par ${puzzle.par}) · Push ${play.pushes.length}/${MAX_PUSHES}${hintsText} · ${play.score} pts`
+    : `🪨 Best push ${best}/${total} toppled${hintsText} · ${play.score} pts`;
   const extras: string[] = [];
   if (percentile !== null) extras.push(`Beat ${percentile}% of players`);
   if (streak >= 2) extras.push(`🔥 ${streak}-day streak`);

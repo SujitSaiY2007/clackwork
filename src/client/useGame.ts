@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { MAX_PUSHES } from "../shared/game/constants";
+import { MAX_HINTS, MAX_PUSHES } from "../shared/game/constants";
 import { cwCost } from "../shared/game/grid";
 import { computeScore } from "../shared/game/scoring";
 import { applyTaps, runChain } from "../shared/game/simulate";
 import type {
-  ChainResult, GameStatus, GlobalStats, InitResponse, PlayRecord, PublicPuzzle,
+  ChainResult, GameStatus, GlobalStats, HintRecord, HintResponse, InitResponse, PlayRecord, PublicPuzzle,
   PuzzleSolution, PushRecord, PushResponse, UserStats,
 } from "../shared/types";
 import { ApiError, api } from "./api";
 import { sfx, unlockAudio } from "./audio";
+import { showToast } from "./platform";
 
 type Phase = "loading" | "error" | "tutorial" | "playing" | "animating" | "finished";
 
@@ -20,6 +21,8 @@ interface GameState {
   taps: number[];
   turns: Record<number, number>;
   pushes: PushRecord[];
+  hints: HintRecord[];
+  hintPending: boolean;
   status: GameStatus;
   score: number;
   lastChain: ChainResult | null;
@@ -35,6 +38,9 @@ type Action =
   | { type: "INIT_OK"; init: InitResponse; tutorialSeen: boolean }
   | { type: "INIT_FAIL"; message: string }
   | { type: "DISMISS_TUTORIAL" }
+  | { type: "HINT_REQUEST" }
+  | { type: "HINT_OK"; response: HintResponse }
+  | { type: "HINT_FAIL" }
   | { type: "TAP"; cell: number }
   | { type: "PUSH_START"; chain: ChainResult }
   | { type: "FALL"; cell: number }
@@ -59,6 +65,8 @@ const initialState: GameState = {
   taps: [],
   turns: {},
   pushes: [],
+  hints: [],
+  hintPending: false,
   status: "playing",
   score: 0,
   lastChain: null,
@@ -108,6 +116,7 @@ function reducer(state: GameState, action: Action): GameState {
       const play = action.init.play;
       const taps = play?.taps ?? [];
       const pushes = play?.pushes ?? [];
+      const hints = play?.hints ?? [];
       const status = play?.status ?? "playing";
       const finished = status !== "playing";
       const turns = makeTurns(action.init.puzzle, taps, finished ? action.init.solution : null);
@@ -120,13 +129,15 @@ function reducer(state: GameState, action: Action): GameState {
         taps: [...taps],
         turns,
         pushes: [...pushes],
+        hints: [...hints],
+        hintPending: false,
         status,
         score: play?.score ?? 0,
         lastChain: null,
         fallen: finished ? allDominoCells(action.init.puzzle) : new Set<number>(),
         stats: action.init.stats,
         global: action.init.global,
-        solution: action.init.solution,
+        solution: finished ? action.init.solution : null,
         commented: play?.commented ?? false,
         resultOpen: finished,
       };
@@ -135,6 +146,28 @@ function reducer(state: GameState, action: Action): GameState {
       return { ...state, phase: "error", errorMessage: action.message };
     case "DISMISS_TUTORIAL":
       return state.phase === "tutorial" ? { ...state, phase: "playing" } : state;
+    case "HINT_REQUEST":
+      return state.phase === "playing" && !state.hintPending && state.hints.length < MAX_HINTS
+        ? { ...state, hintPending: true }
+        : state;
+    case "HINT_OK": {
+      const responsePlay = action.response.play;
+      const hints = responsePlay
+        ? [...(responsePlay.hints ?? [])]
+        : action.response.hint
+          ? [...state.hints, action.response.hint]
+          : state.hints;
+      return {
+        ...state,
+        hints,
+        hintPending: false,
+        init: state.init && responsePlay
+          ? { ...state.init, play: responsePlay }
+          : state.init,
+      };
+    }
+    case "HINT_FAIL":
+      return { ...state, hintPending: false };
     case "TAP": {
       if (state.phase !== "playing" || !state.puzzle) return state;
       const domino = state.puzzle.dominoes.find((d) => d.cell === action.cell);
@@ -164,9 +197,19 @@ function reducer(state: GameState, action: Action): GameState {
         ? serverPlay.status
         : action.chain.outcome === "win" ? "won" : nextPushes.length >= MAX_PUSHES ? "lost" : "playing";
       const finished = status !== "playing";
+      const nextHints = serverPlay ? [...(serverPlay.hints ?? [])] : state.hints;
       const score = serverPlay
         ? serverPlay.score
-        : finished ? computeScore(status, state.taps.length, state.puzzle?.par ?? 0, nextPushes.length) : state.score;
+        : finished && state.puzzle
+          ? computeScore({
+              status,
+              taps: state.taps.length,
+              par: state.puzzle.par,
+              pushes: nextPushes,
+              totalDominoes: state.puzzle.dominoes.length,
+              hintsUsed: nextHints.length,
+            })
+          : state.score;
       const solution = action.response?.solution ?? state.solution;
       const useSolutionLayout = finished && solution !== null && solution !== undefined && state.puzzle !== null;
       const turns = useSolutionLayout && state.puzzle
@@ -181,6 +224,8 @@ function reducer(state: GameState, action: Action): GameState {
         phase: finished ? "finished" : "animating",
         init: nextInit,
         pushes: nextPushes,
+        hints: nextHints,
+        hintPending: false,
         status,
         score,
         lastChain: action.chain,
@@ -210,6 +255,8 @@ function reducer(state: GameState, action: Action): GameState {
         init: state.init ? { ...state.init, play } : state.init,
         taps: [...play.taps],
         pushes: [...play.pushes],
+        hints: [...(play.hints ?? [])],
+        hintPending: false,
         status: play.status,
         score: play.score,
         commented: play.commented,
@@ -474,6 +521,42 @@ export function useGame() {
     })();
   }, [pause, schedule, send]);
 
+  const requestHint = useCallback(() => {
+    const current = stateRef.current;
+    if (
+      current.phase !== "playing" ||
+      current.status !== "playing" ||
+      current.hintPending ||
+      current.hints.length >= MAX_HINTS ||
+      !current.puzzle
+    ) return;
+
+    const date = current.puzzle.date;
+    const hintIndex = current.hints.length;
+    const taps = [...current.taps];
+    send({ type: "HINT_REQUEST" });
+
+    void (async () => {
+      const backoff = [600, 1200, 2400];
+      for (let attempt = 0; attempt <= backoff.length; attempt++) {
+        try {
+          const response = await api.hint(date, hintIndex, taps);
+          if (response.hint) sfx.ui();
+          showToast({ text: response.message });
+          send({ type: "HINT_OK", response });
+          return;
+        } catch (error) {
+          if ((error instanceof ApiError && error.status < 500 && error.status !== 429) || attempt === backoff.length) {
+            send({ type: "HINT_FAIL" });
+            showToast({ text: "Couldn't get a hint. Try again." });
+            return;
+          }
+          await pause(backoff[attempt] ?? 2400);
+        }
+      }
+    })();
+  }, [pause, send]);
+
   const dismissTutorial = useCallback(() => {
     markTutorialSeen();
     send({ type: "DISMISS_TUTORIAL" });
@@ -558,8 +641,17 @@ export function useGame() {
     };
   }, [state.phase, state.taps.length, state.pushes.length]);
 
+  const activeHint = state.phase === "playing" && state.status === "playing" && state.puzzle
+    ? [...state.hints].reverse().find((hint) => {
+        const currentDir = ((state.turns[hint.cell] ?? 0) % 4 + 4) % 4;
+        return currentDir !== hint.dir;
+      }) ?? null
+    : null;
+
   return {
     state,
+    activeHint,
+    requestHint,
     tapCell,
     denyTap,
     runPush,

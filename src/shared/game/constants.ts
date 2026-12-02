@@ -32,8 +32,16 @@ export const DIFFICULTY: readonly DifficultyConfig[] = [
 ];
 
 export const SCORE_MAX = 1000;
-export const SCORE_MIN_WIN = 100;
+export const SCORE_MIN_WIN = 300;
 export const PENALTY_PER_EXTRA_TAP = 50;
-export const PENALTY_PER_EXTRA_PUSH = 200;
-/** All possible score values, ascending. Used as histogram buckets. */
-export const SCORE_BUCKETS: readonly number[] = [0, ...Array.from({ length: 19 }, (_, i) => 100 + i * 50)];
+export const PENALTY_PER_EXTRA_PUSH = 150;
+export const MAX_HINTS = 3;
+export const HINT_PENALTY_WIN = 100;
+export const HINT_PENALTY_LOSS = 20;
+/** Loss score = 10 * round(LOSS_PROGRESS_STEPS * best / total) + gong bonus - hint penalty. */
+export const LOSS_PROGRESS_STEPS = 25;
+export const LOSS_GONG_EARLY_BONUS = 50;
+export const SCORE_MIN_LOSS = 10;
+export const SCORE_MAX_LOSS = 290;
+/** All possible score values, ascending (0, 10, 20 ... 1000). 0 is kept for legacy records. Used as histogram buckets. */
+export const SCORE_BUCKETS: readonly number[] = Array.from({ length: 101 }, (_, i) => i * 10);

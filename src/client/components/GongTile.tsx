@@ -17,8 +17,8 @@ export function GongTile({ row, col, cellPx, ringing, onDenied }: GongTileProps)
   }, [shaking]);
   const size = cellPx * 0.78;
   const style: CSSProperties = {
-    left: col * cellPx + cellPx / 2,
-    top: row * cellPx + cellPx / 2,
+    left: 9 + col * cellPx + cellPx / 2,
+    top: 9 + row * cellPx + cellPx / 2,
     width: size,
     height: size,
   };

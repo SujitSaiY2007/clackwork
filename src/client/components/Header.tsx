@@ -8,7 +8,7 @@ interface HeaderProps {
 
 export function Header({ puzzleNumber, difficultyLabel, par, muted, onToggleMuted }: HeaderProps) {
   return (
-    <header className="game-header lagoon-header">
+    <header className="game-header feed-header">
       <div className="brand-lockup">
         <span className="brand-name">CLACKWORK</span>
         <span className="puzzle-number">#{puzzleNumber}</span>

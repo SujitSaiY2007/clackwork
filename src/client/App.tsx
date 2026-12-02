@@ -71,7 +71,14 @@ export function App() {
             muted={muted}
             onToggleMuted={toggleMuted}
           />
-          <StatusBar taps={state.taps.length} pushesUsed={state.pushes.length} />
+          <StatusBar
+            taps={state.taps.length}
+            pushesUsed={state.pushes.length}
+            hintsUsed={state.hints.length}
+            hintPending={state.hintPending}
+            hintDisabled={state.phase !== "playing" || state.status !== "playing"}
+            onHint={game.requestHint}
+          />
           <div className="board-stage lagoon-board-stage">
             {boardPx > 0 && (
               <Board
@@ -81,6 +88,7 @@ export function App() {
                 fallen={state.fallen}
                 ringing={game.gongRinging}
                 redStanding={state.lastChain?.outcome === "gong_early"}
+                activeHint={game.activeHint}
                 hintPulse={game.hintPulse}
                 strikeCell={game.strikeCell}
                 onTap={game.tapCell}
@@ -107,6 +115,7 @@ export function App() {
             isToday={state.init?.isToday ?? true}
             taps={state.taps}
             pushes={state.pushes}
+            hints={state.hints}
             status={state.status}
             score={state.score}
             commented={state.commented}

@@ -51,7 +51,7 @@ export function TutorialOverlay({ puzzle, boardPx, onDismiss }: TutorialOverlayP
         <p className="tutorial-line-one">👆 Tap a domino to turn it</p>
         <p>Push the glowing one — each domino knocks the one it points at</p>
         <p>Topple them ALL, then ring the 🔔</p>
-        <small>Fewer taps = better score · 3 pushes</small>
+        <small>Fewer taps = better score · 3 pushes · 💡 hints cost points</small>
         <button className="button brass-button tutorial-button lagoon-tutorial-button" type="button" onClick={(event) => { event.stopPropagation(); onDismiss(); }}>
           Let&apos;s go
         </button>

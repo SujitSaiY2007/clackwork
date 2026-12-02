@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type MouseEvent } from "react";
 import { canRunAsUser, navigateTo, showToast } from "../platform";
-import type { GameStatus, GlobalStats, PlayRecord, PublicPuzzle, PushRecord, UserStats } from "../../shared/types";
+import type { GameStatus, GlobalStats, HintRecord, PlayRecord, PublicPuzzle, PushRecord, UserStats } from "../../shared/types";
 import { parLabel } from "../../shared/game/scoring";
 import { buildScorecard } from "../../shared/game/scorecard";
 import { api } from "../api";
@@ -14,6 +14,7 @@ interface ResultPanelProps {
   isToday: boolean;
   taps: number[];
   pushes: PushRecord[];
+  hints: HintRecord[];
   status: GameStatus;
   score: number;
   commented: boolean;
@@ -37,7 +38,7 @@ function countdownLabel(): string {
 }
 
 export function ResultPanel({
-  open, puzzle, loggedIn, isToday, taps, pushes, status, score, commented, hasSolution,
+  open, puzzle, loggedIn, isToday, taps, pushes, hints, status, score, commented, hasSolution,
   stats, global, onClose, onCommented, onFlair, onStats, onReplay,
 }: ResultPanelProps) {
   const [shownScore, setShownScore] = useState(0);
@@ -46,19 +47,23 @@ export function ResultPanel({
   const [flairBusy, setFlairBusy] = useState(false);
   const won = status === "won";
   const label = puzzle ? parLabel(taps.length, puzzle.par) : "Par";
+  const hintCount = hints.length;
+  const hintsText = hintCount > 0 ? " · 💡 " + hintCount + " " + (hintCount === 1 ? "hint" : "hints") : "";
+  const bestPush = pushes.reduce((best, push) => Math.max(best, push.fallenCount), 0);
   const playForCard = useMemo<PlayRecord | null>(() => {
     if (!puzzle) return null;
     return {
       date: puzzle.date,
       taps,
       pushes,
+      hints,
       status,
       score,
       startedAt: 0,
       finishedAt: null,
       commented,
     };
-  }, [puzzle, taps, pushes, status, score, commented]);
+  }, [puzzle, taps, pushes, hints, status, score, commented]);
 
   useEffect(() => {
     if (!open) return;
@@ -177,8 +182,8 @@ export function ResultPanel({
           <h2 id="result-title">{won ? "Rang it! ⛳ " + label : "The chain didn’t hold"}</h2>
           <p className="result-subtitle">
             {won
-              ? taps.length + " taps · par " + puzzle.par + " · push " + pushes.length + " of 3"
-              : "Par was " + puzzle.par + " taps"}
+              ? taps.length + " taps · par " + puzzle.par + " · push " + pushes.length + " of 3" + hintsText
+              : "Best push: " + bestPush + " of " + puzzle.dominoes.length + " toppled · par was " + puzzle.par + " taps"}
           </p>
         </div>
         <div className="score-total"><strong>{shownScore}</strong><span>pts</span></div>

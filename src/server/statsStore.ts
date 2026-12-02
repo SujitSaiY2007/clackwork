@@ -59,7 +59,7 @@ export async function recordFinish(userId: string, play: PlayRecord, par: number
   await redis.hIncrBy(K.agg(play.date), 'players', 1);
   if (play.status === 'won') {
     await redis.hIncrBy(K.agg(play.date), 'wins', 1);
-    if (play.taps.length === par) await redis.hIncrBy(K.agg(play.date), 'parHits', 1);
+    if (play.taps.length === par && (play.hints?.length ?? 0) === 0) await redis.hIncrBy(K.agg(play.date), 'parHits', 1);
   }
   return s;
 }

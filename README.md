@@ -8,7 +8,7 @@ Turn the dominoes, push once, and watch your chain clack across the table to rin
 - Tap a domino to turn it a quarter clockwise.
 - Press **PUSH**: the glowing domino falls, and each domino knocks over the one it points at.
 - Topple **every** domino and ring the 🔔 gong. You have 3 pushes.
-- Score like golf: *par* is the proven minimum number of taps.
+- Score with partial credit: wins earn 300–1,000 points, losses earn up to 290 based on your best push, and hints reduce your score.
 
 ## Why it's fun
 - Every chain plays a melody: each domino rings a rising note of a pentatonic scale.

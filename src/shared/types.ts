@@ -70,12 +70,41 @@ export interface PushRecord {
   outcome: PushOutcome;
 }
 
+/** One hint the player used: the domino to fix and the direction it should face. */
+export interface HintRecord {
+  cell: CellIndex;
+  dir: Dir;
+  /** Tap-log length when the hint was given. */
+  tapsSoFar: number;
+}
+
+export interface HintRequest {
+  date: string;
+  /** Number of hints the client believes were already used (0 for the first). Makes retries idempotent. */
+  hintIndex: number;
+  /** Full tap log since the start of the day; must extend the stored log. */
+  taps: CellIndex[];
+}
+
+export interface HintResponse {
+  type: 'hint';
+  ok: boolean;
+  /** null when no hint was given (layout already wins, or none left). */
+  hint: HintRecord | null;
+  hintsUsed: number;
+  message: string;
+  /** Null when logged out. */
+  play: PlayRecord | null;
+}
+
 /** Authoritative per-user per-day play record (Redis JSON). */
 export interface PlayRecord {
   date: string;
   /** Every tap in order, as cell indices. */
   taps: CellIndex[];
   pushes: PushRecord[];
+  /** Hints used today, in order. Older records may lack this field; treat missing as []. */
+  hints: HintRecord[];
   status: GameStatus;
   score: number;
   /** Epoch ms of first tap or push. */
