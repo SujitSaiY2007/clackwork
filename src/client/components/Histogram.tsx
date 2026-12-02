@@ -29,7 +29,7 @@ export function Histogram({ global, score }: HistogramProps) {
       <div className="histogram-heading"><strong>Today&apos;s scorecard</strong><span>{global ? global.players + " players" : "Loading players…"}</span></div>
       <div className="histogram-bars">
         {GROUPS.map((group, index) => (
-          <div className="histogram-row" key={group.label}>
+          <div className={"histogram-row" + (index === userGroup ? " histogram-row-you" : "")} key={group.label}>
             <span className="histogram-label">{group.label}</span>
             <div className="histogram-track">
               <span

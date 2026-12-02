@@ -56,7 +56,7 @@ export function App() {
   };
 
   return (
-    <main ref={rootRef} className={"game-shell" + (game.screenShake ? " screen-shake" : "")}>
+    <main ref={rootRef} className={"game-shell lagoon-night-shell" + (game.screenShake ? " screen-shake" : "")}>
       {isLocalSimulation && (
         <div className="local-mode-banner" role="status">
           LOCAL SIMULATION · Reddit services are mocked
