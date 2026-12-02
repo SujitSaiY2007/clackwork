@@ -3,9 +3,10 @@ import { generatePuzzle } from "../shared/game/generator";
 import { utcDateString } from "../shared/game/date";
 import { SCORE_BUCKETS } from "../shared/game/constants";
 
+const sampleBucketCounts = [37, 1, 1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 7, 6, 6, 5, 5, 4, 5, 0];
 const histogram = Object.fromEntries(SCORE_BUCKETS.map((bucket, index) => [
   String(bucket),
-  index === 0 ? 7 : Math.max(1, 34 - Math.abs(8 - index) * 4),
+  sampleBucketCounts[index] ?? 0,
 ]));
 
 export function createLocalInit(): InitResponse {
