@@ -26,3 +26,25 @@ Turn the dominoes, push once, and watch your chain clack across the table to rin
     npm run dev        # devvit playtest on dev.subreddit
     npm test           # generator + scoring tests
     npm run deploy     # type-check, test, upload
+
+
+## Local browser simulation (no Reddit login required)
+
+This branch includes an isolated local simulation mode. It uses the real shared puzzle generator and chain physics, while mocking Reddit-backed initialization/statistics and disabling Reddit-only actions.
+
+```bash
+npm install
+npm run local
+```
+
+Open **http://127.0.0.1:5173/?local=1** in your browser. The visible LOCAL SIMULATION banner confirms that mock mode is active.
+
+To build a static local simulation bundle:
+
+```bash
+npm run build:local
+```
+
+The local bundle is written to `dist-local/`. The normal `npm run build`, `npm run deploy`, and Devvit production configuration remain unchanged.
+
+The local mode does not test Reddit authentication, Redis persistence, subreddit posting, scheduler execution, flair changes, or Reddit comment permissions. Those require a restored Reddit account and a real Devvit playtest.

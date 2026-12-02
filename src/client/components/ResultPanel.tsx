@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type MouseEvent } from "react";
-import { canRunAsUser, navigateTo, showToast } from "@devvit/web/client";
+import { canRunAsUser, navigateTo, showToast } from "../platform";
 import type { GameStatus, GlobalStats, PlayRecord, PublicPuzzle, PushRecord, UserStats } from "../../shared/types";
 import { parLabel } from "../../shared/game/scoring";
 import { buildScorecard } from "../../shared/game/scorecard";

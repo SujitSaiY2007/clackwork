@@ -10,7 +10,9 @@
     "launch": "npm run deploy && devvit publish",
     "login": "devvit login",
     "type-check": "tsc -p src/client/tsconfig.json && tsc -p src/server/tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "local": "vite --config vite.local.config.ts --host 127.0.0.1",
+    "build:local": "vite build --config vite.local.config.ts --outDir dist-local"
   },
   "dependencies": {
     "@devvit/web": "0.15.6",

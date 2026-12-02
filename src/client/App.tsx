@@ -10,6 +10,7 @@ import { StatusBar } from "./components/StatusBar";
 import { TutorialOverlay } from "./components/TutorialOverlay";
 import { isMuted, setMuted, sfx, unlockAudio } from "./audio";
 import { useGame } from "./useGame";
+import { isLocalSimulation } from "./localMode";
 
 export function App() {
   const game = useGame();
@@ -56,6 +57,11 @@ export function App() {
 
   return (
     <main ref={rootRef} className={"game-shell" + (game.screenShake ? " screen-shake" : "")}>
+      {isLocalSimulation && (
+        <div className="local-mode-banner" role="status">
+          LOCAL SIMULATION · Reddit services are mocked
+        </div>
+      )}
       {puzzle && (
         <>
           <Header

@@ -184,3 +184,20 @@ body,
 @keyframes warning-pulse { 0%,100% { outline-color: rgba(239,91,82,.15); } 50% { outline-color: rgba(239,91,82,1); } }
 @keyframes dust-out { from { transform: translate(0,0) scale(1); opacity: .9; } to { transform: translate(var(--dust-x),var(--dust-y)) scale(.2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .domino-standing-error, .first-move-wiggle, .dust-puff { animation: none !important; } }
+
+
+/* Local simulation banner: visible only when ?local=1 is enabled. */
+.local-mode-banner {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  padding: 7px 12px;
+  color: #fff8e7;
+  background: #72552d;
+  border-bottom: 1px solid rgba(255,255,255,.18);
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
