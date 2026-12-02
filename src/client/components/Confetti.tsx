@@ -16,7 +16,7 @@ const PARTICLES = Array.from({ length: 48 }, (_, index) => ({
 export function Confetti({ active }: ConfettiProps) {
   if (!active) return null;
   return (
-    <div className="confetti-layer" aria-hidden="true">
+    <div className="confetti-layer lagoon-confetti-layer" aria-hidden="true">
       {PARTICLES.map((particle, index) => {
         const style: CSSProperties = {
           left: particle.left + "%",
@@ -28,7 +28,7 @@ export function Confetti({ active }: ConfettiProps) {
           ["--rot" as string]: particle.rotation + "deg",
           opacity: 0.95,
         };
-        return <i key={index} className={"confetti-piece confetti-" + (index % 4)} style={style} />;
+        return <i key={index} className={"confetti-piece lagoon-confetti-piece confetti-" + (index % 4)} style={style} />;
       })}
     </div>
   );

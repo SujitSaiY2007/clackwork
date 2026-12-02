@@ -7,7 +7,7 @@ interface StatusBarProps {
 
 export function StatusBar({ taps, pushesUsed }: StatusBarProps) {
   return (
-    <div className="status-bar" aria-live="polite">
+    <div className="status-bar lagoon-status" aria-live="polite">
       <div className="tap-count"><span className="status-label">Taps</span><strong>{taps}</strong></div>
       <div className="push-count">
         <span className="status-label">Pushes</span>

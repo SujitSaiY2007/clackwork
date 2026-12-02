@@ -54,7 +54,7 @@ export function DominoTile({
     <button
       type="button"
       className={
-        "domino-tile" +
+        "domino-tile lagoon-domino" +
         (locked ? " domino-locked" : "") +
         (isStart ? " domino-start" : "") +
         (fallen ? " domino-fallen" : "") +

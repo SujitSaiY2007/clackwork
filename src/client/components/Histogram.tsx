@@ -25,7 +25,7 @@ export function Histogram({ global, score }: HistogramProps) {
   const largest = Math.max(1, ...counts);
   const userGroup = GROUPS.findIndex((group) => score >= group.from && score <= group.to);
   return (
-    <section className="histogram" aria-label="Global score distribution">
+    <section className="histogram lagoon-histogram" aria-label="Global score distribution">
       <div className="histogram-heading"><strong>Today&apos;s scorecard</strong><span>{global ? global.players + " players" : "Loading players…"}</span></div>
       <div className="histogram-bars">
         {GROUPS.map((group, index) => (

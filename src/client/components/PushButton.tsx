@@ -11,9 +11,9 @@ export function PushButton({ pushesUsed, disabled, pulse, onPush }: PushButtonPr
   const left = Math.max(0, MAX_PUSHES - pushesUsed);
   const label = pushesUsed === 0 ? "P U S H" : "PUSH (" + left + " left)";
   return (
-    <div className="push-button-wrap">
+    <div className="push-button-wrap lagoon-push-wrap">
       <button
-        className={"push-button" + (pulse ? " push-pulse" : "")}
+        className={"push-button lagoon-push" + (pulse ? " push-pulse" : "")}
         type="button"
         disabled={disabled || left === 0}
         onClick={onPush}

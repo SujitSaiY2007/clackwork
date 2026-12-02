@@ -29,7 +29,7 @@ export function GongTile({ row, col, cellPx, ringing, onDenied }: GongTileProps)
   };
   return (
     <button
-      className={"gong-tile" + (ringing ? " gong-ringing" : "") + (shaking ? " tile-shake" : "")}
+      className={"gong-tile lagoon-gong" + (ringing ? " gong-ringing" : "") + (shaking ? " tile-shake" : "")}
       style={style}
       type="button"
       aria-label="Gong, not tappable"

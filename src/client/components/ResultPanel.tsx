@@ -167,9 +167,9 @@ export function ResultPanel({
   if (!open || !puzzle) return null;
 
   return (
-    <div className="result-scrim" role="presentation" onPointerDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <section className="result-sheet" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div className="sheet-grabber" />
+    <div className="result-scrim lagoon-result-scrim" role="presentation" onPointerDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <section className="result-sheet lagoon-result-sheet" role="dialog" aria-modal="true" aria-labelledby="result-title">
+        <div className="sheet-grabber lagoon-sheet-grabber" />
         <button className="sheet-close" type="button" aria-label="Close results" onClick={onClose}>×</button>
         {!isToday && <div className="archive-banner">Archive puzzle · doesn&apos;t affect your streak</div>}
         <div className="result-heading">

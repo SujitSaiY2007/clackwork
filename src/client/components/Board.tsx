@@ -24,8 +24,8 @@ export function Board({
   const boardStyle: CSSProperties = { width: boardPx, height: boardPx };
   const dominoByCell = new Map(puzzle.dominoes.map((domino) => [domino.cell, domino]));
   return (
-    <div className="clack-board" style={boardStyle} aria-label="Seven by seven domino board">
-      <div className="board-grid" aria-hidden="true">
+    <div className="clack-board lagoon-board" style={boardStyle} aria-label="Seven by seven domino board">
+      <div className="board-grid lagoon-board-grid" aria-hidden="true">
         {Array.from({ length: puzzle.cols * puzzle.rows }, (_, index) => <span key={index} />)}
       </div>
       {puzzle.dominoes.map((domino) => (

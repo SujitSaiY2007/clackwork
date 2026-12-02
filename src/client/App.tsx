@@ -56,7 +56,7 @@ export function App() {
   };
 
   return (
-    <main ref={rootRef} className={"game-shell lagoon-night-shell" + (game.screenShake ? " screen-shake" : "")}>
+    <main ref={rootRef} className={"game-shell lagoon-night-shell lagoon-shell" + (game.screenShake ? " screen-shake" : "")}>
       {isLocalSimulation && (
         <div className="local-mode-banner" role="status">
           LOCAL SIMULATION · Reddit services are mocked
@@ -72,7 +72,7 @@ export function App() {
             onToggleMuted={toggleMuted}
           />
           <StatusBar taps={state.taps.length} pushesUsed={state.pushes.length} />
-          <div className="board-stage">
+          <div className="board-stage lagoon-board-stage">
             {boardPx > 0 && (
               <Board
                 puzzle={puzzle}
@@ -88,7 +88,7 @@ export function App() {
                 onGongDenied={game.denyTap}
               />
             )}
-            {game.banner && <div className="chain-banner" role="status">{game.banner}</div>}
+            {game.banner && <div className="chain-banner lagoon-banner" role="status">{game.banner}</div>}
           </div>
           <PushButton
             pushesUsed={state.pushes.length}
