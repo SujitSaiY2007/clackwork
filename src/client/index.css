@@ -146,6 +146,7 @@ button { font: inherit; }
 }
 .par-chip { border-color: rgba(242,181,68,.4); color: var(--color-brass); }
 .sound-toggle {
+  position: relative;
   width: 36px;
   height: 36px;
   flex: 0 0 36px;
@@ -157,6 +158,7 @@ button { font: inherit; }
   color: var(--color-text);
   cursor: pointer;
 }
+.sound-toggle::before { content: ""; position: absolute; inset: -4px; }
 .sound-toggle:active { scale: .94; }
 
 /* Status */
@@ -426,13 +428,13 @@ button { font: inherit; }
   animation: sheet-up 320ms cubic-bezier(.2,.85,.25,1);
 }
 .lagoon-sheet-grabber { width: 36px; height: 4px; margin: 0 auto 12px; border-radius: 999px; background: rgba(27,31,36,.15); }
-.sheet-close { position: absolute; top: 9px; right: 14px; width: 36px; height: 36px; border: 1px solid rgba(27,31,36,.12); border-radius: 50%; background: rgba(27,31,36,.06); color: var(--color-ink); font-size: 24px; cursor: pointer; }
+.sheet-close { position: absolute; top: 5px; right: 10px; width: 44px; height: 44px; border: 1px solid rgba(27,31,36,.12); border-radius: 50%; background: rgba(27,31,36,.06); color: var(--color-ink); font-size: 24px; cursor: pointer; }
 .archive-banner { margin: 5px 26px 10px 0; padding: 8px 10px; border-radius: 10px; background: rgba(242,181,68,.15); color: var(--color-brass-dark); font-size: 11px; font-weight: 700; text-align: center; }
 .result-heading { padding: 4px 24px 0; text-align: center; }
 .result-kicker { margin: 0 0 4px; color: var(--color-text-muted); font-size: 11px; font-weight: 800; letter-spacing: .12em; }
 .result-heading h2 { margin: 0; color: var(--color-ink); font-size: 22px; font-weight: 800; line-height: 1.15; }
 .result-subtitle { margin: 7px 0 0; color: rgba(27,31,36,.65); font-size: 14px; }
-.score-total { display: flex; align-items: baseline; justify-content: center; gap: 7px; margin: 6px 0 0; color: var(--color-ember); }
+.score-total { display: flex; align-items: baseline; justify-content: center; gap: 7px; margin: 6px 0 0; color: var(--color-ink); }
 .score-total strong { font-size: 48px; line-height: 1.1; font-weight: 900; font-variant-numeric: tabular-nums; }
 .score-total span { color: rgba(27,31,36,.6); font-size: 16px; font-weight: 700; }
 .percentile-line { margin: 3px 0 12px; color: var(--color-mint); font-size: 13px; font-weight: 800; text-align: center; }
@@ -457,7 +459,7 @@ button { font: inherit; }
 .histogram-track { height: 9px; overflow: hidden; border-radius: 6px; background: rgba(27,31,36,.08); }
 .histogram-fill { display: block; height: 100%; min-width: 0; border-radius: 6px; background: rgba(27,31,36,.22); transition: width 240ms ease; }
 .histogram-fill.histogram-you { background: var(--color-ember); }
-.histogram-row:has(.histogram-you) .histogram-label { border-radius: 5px; padding: 2px 4px; background: var(--color-ember); color: var(--color-ember-ink); font-weight: 800; }
+.histogram-row-you .histogram-label { border-radius: 5px; padding: 2px 4px; background: var(--color-ember); color: var(--color-ember-ink); font-weight: 800; }
 .histogram-count { color: var(--color-ink); font-size: 11px; font-variant-numeric: tabular-nums; text-align: right; }
 
 /* Confetti */
