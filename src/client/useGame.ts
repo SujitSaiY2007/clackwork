@@ -7,7 +7,7 @@ import type {
   ChainResult, GameStatus, GlobalStats, InitResponse, PlayRecord, PublicPuzzle,
   PuzzleSolution, PushRecord, PushResponse, UserStats,
 } from "../shared/types";
-import { api } from "./api";
+import { ApiError, api } from "./api";
 import { sfx, unlockAudio } from "./audio";
 
 type Phase = "loading" | "error" | "tutorial" | "playing" | "animating" | "finished";

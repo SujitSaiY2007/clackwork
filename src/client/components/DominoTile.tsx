@@ -16,7 +16,7 @@ interface DominoTileProps {
 }
 
 export function DominoTile({
-  cell, row, col, cellPx, turns, locked, isStart, fallen, wiggle, onTap, onDenied,
+  cell, row, col, cellPx, turns, locked, isStart, fallen, redOutline, wiggle, onTap, onDenied,
 }: DominoTileProps) {
   const [shaking, setShaking] = useState(false);
   useEffect(() => {
