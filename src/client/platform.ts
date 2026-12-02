@@ -2,7 +2,7 @@ import { isLocalSimulation } from "./localMode";
 
 type ToastOptions = {
   text: string;
-  appearance?: "success" | "neutral" | "error";
+  appearance?: "success" | "neutral";
 };
 
 export async function canRunAsUser(event: Event): Promise<boolean> {
